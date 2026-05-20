@@ -1,0 +1,185 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: 'Press Start 2P', monospace;
+}
+
+canvas { display: block; }
+
+/* ── CRT Scanlines ─────────────────────────────────────────────── */
+#scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+/* ── CRT Vignette ──────────────────────────────────────────────── */
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 29;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+/* ── UI overlay ────────────────────────────────────────────────── */
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* ── Scoreboard ────────────────────────────────────────────────── */
+#scoreboard {
+  position: absolute;
+  top: 28px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.player-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-label {
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 3px;
+}
+
+.score-value {
+  font-size: 56px;
+  color: #fff;
+  text-shadow:
+    0 0 8px  #fff,
+    0 0 24px #fff,
+    0 0 48px rgba(255,255,255,0.4);
+  line-height: 1;
+  min-width: 1.2ch;
+  text-align: center;
+}
+
+.score-divider {
+  font-size: 40px;
+  color: #333;
+  margin-top: 28px;
+}
+
+/* ── Centre message ────────────────────────────────────────────── */
+#message {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  text-align: center;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 22px;
+  text-shadow: 0 0 8px #fff, 0 0 28px rgba(255,255,255,0.5);
+  line-height: 2.8;
+}
+
+#message .sub {
+  font-size: 9px;
+  color: #777;
+  text-shadow: none;
+  display: block;
+  letter-spacing: 2px;
+}
+
+#message .winner {
+  font-size: 28px;
+  text-shadow: 0 0 12px #fff, 0 0 40px #fff;
+}
+
+/* ── Controls hint ─────────────────────────────────────────────── */
+#controls {
+  position: absolute;
+  bottom: 22px;
+  width: 100%;
+  text-align: center;
+  color: #333;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* ── Obstacle sliders ──────────────────────────────────────────── */
+#slider-panel {
+  position: absolute;
+  bottom: 52px;
+  left: 24px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slider-label {
+  font-size: 7px;
+  color: #444;
+  width: 32px;
+  letter-spacing: 2px;
+}
+
+.slider-val {
+  font-size: 7px;
+  color: #666;
+  width: 26px;
+  text-align: right;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 2px;
+  background: #2a2a2a;
+  outline: none;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 6px #fff, 0 0 14px rgba(255, 255, 255, 0.4);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 6px #fff;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PONG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scanlines"></div>
+  <div id="vignette"></div>
+
+  <div id="ui">
+    <div id="scoreboard">
+      <div class="player-block">
+        <div class="player-label">P1</div>
+        <div class="score-value" id="score-p1">0</div>
+      </div>
+      <div class="score-divider">:</div>
+      <div class="player-block">
+        <div class="player-label">P2</div>
+        <div class="score-value" id="score-p2">0</div>
+      </div>
+    </div>
+
+    <div id="message"></div>
+
+    <div id="controls">
+      A / D &mdash; P1 &nbsp;&nbsp; &larr; / &rarr; &mdash; P2 &nbsp;&nbsp; SPACE &mdash; START
+    </div>
+
+    <div id="slider-panel">
+      <div class="slider-row">
+        <span class="slider-label">FREQ</span>
+        <input type="range" id="freq-slider" min="0.1" max="3.0" step="0.1" value="0.7">
+        <span class="slider-val" id="freq-val">0.7</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label">AMP</span>
+        <input type="range" id="amp-slider" min="0.0" max="8.0" step="0.5" value="5.0">
+        <span class="slider-val" id="amp-val">5.0</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.163.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.163.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
